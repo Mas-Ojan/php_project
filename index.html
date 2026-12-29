@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Rapor Multi-Jenjang — Sistem Penilaian Akademik</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="login-screen" class="login-screen" aria-label="Halaman Masuk">
+    <div class="login-brand">
+      <div class="login-brand__inner">
+        <div class="brand-badge">
+          <span class="brand-badge__icon" aria-hidden="true">📘</span>
+          <span>e-Rapor Digital</span>
+        </div>
+        <h1>Sistem Penilaian Akademik Multi-Jenjang</h1>
+        <p class="login-brand__desc">
+          Mendukung jenjang <strong>SD, SMP, SMA, hingga SMK</strong> dalam satu platform terpadu dengan kontrol peran Admin, Guru Mapel, dan Wali Kelas.
+        </p>
+
+        <div class="login-info-card">
+          <div class="login-info-card__row">
+            <span class="text-muted">Sekolah Aktif</span>
+            <strong id="login-school-name">SMK Negeri 1 Nusantara</strong>
+          </div>
+          <div class="login-info-card__row">
+            <span class="text-muted">Jenjang &amp; Periode</span>
+            <span id="login-period-badge" class="badge badge--primary">SMK • 2026/2027 Ganjil</span>
+          </div>
+        </div>
+
+        <div class="login-demo-box">
+          <p class="login-demo-box__title">Akses Cepat Akun Demo (Klik untuk mengisi):</p>
+          <div class="login-demo-actions">
+            <button type="button" class="btn btn--outline-light btn--sm" data-demo-user="admin">
+              🛡️ Admin / Operator
+            </button>
+            <button type="button" class="btn btn--outline-light btn--sm" data-demo-user="guru_wali">
+              🎓 Guru + Wali Kelas
+            </button>
+            <button type="button" class="btn btn--outline-light btn--sm" data-demo-user="guru_biasa">
+              📚 Guru Mapel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-wrap">
+      <form id="login-form" class="login-card" novalidate>
+        <div class="login-card__header">
+          <h2>Masuk ke Akun Anda</h2>
+          <p class="text-muted">Gunakan username atau NIP yang terdaftar di sekolah.</p>
+        </div>
+
+        <div id="login-error" class="alert alert--danger hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label for="login-username">Username / NIP</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Contoh: admin" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <div class="input-password-wrap">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" id="toggle-password" class="btn-icon-inline" aria-label="Tampilkan kata sandi" title="Tampilkan/Sembunyikan Sandi">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block btn--lg">Masuk ke e-Rapor</button>
+
+        <p class="login-card__help">
+          Lupa kata sandi? Hubungi <strong>Admin / Operator Sekolah</strong> untuk melakukan reset password akun Anda.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar__left">
+        <button type="button" id="mobile-menu-btn" class="btn-icon topbar__menu-btn" aria-label="Buka menu navigasi">
+          ☰
+        </button>
+        <div class="topbar__brand">
+          <span class="topbar__logo" aria-hidden="true">📘</span>
+          <div>
+            <div class="topbar__title">e-Rapor <span id="topbar-jenjang-badge" class="badge badge--primary">SMK</span></div>
+            <div id="topbar-school-name" class="topbar__subtitle">SMK Negeri 1 Nusantara</div>
+          </div>
+        </div>
+        <div class="topbar__period" id="topbar-period-wrap">
+          <span id="topbar-semester-label" class="badge badge--neutral">2026/2027 • Ganjil</span>
+          <span id="topbar-lock-badge" class="badge badge--success">Terbuka</span>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <div class="topbar__switcher">
+          <label for="quick-demo-switch" class="sr-only">Ganti akun demo</label>
+          <select id="quick-demo-switch" class="select-compact" title="Pindah Akun Demo Cepat">
+            <option value="">Pindah Akun Demo...</option>
+            <option value="admin">🛡️ Admin Sekolah</option>
+            <option value="guru_wali">🎓 Budi Santoso (Guru + Wali)</option>
+            <option value="guru_biasa">📚 Siti Rahma (Guru Mapel)</option>
+          </select>
+        </div>
+
+        <button type="button" id="profile-btn" class="user-pill" title="Pengaturan Profil Akun">
+          <span id="user-avatar" class="user-pill__avatar">AD</span>
+          <span class="user-pill__info">
+            <strong id="user-display-name">Admin</strong>
+            <small id="user-display-role">Administrator</small>
+          </span>
+        </button>
+
+        <button type="button" id="logout-btn" class="btn btn--ghost btn--sm" title="Keluar dari aplikasi">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+        <nav id="sidebar-nav" class="sidebar__nav"></nav>
+        <div class="sidebar__footer">
+          <button type="button" id="reset-demo-btn" class="btn btn--ghost btn--sm btn--block" title="Kembalikan seluruh data demo ke kondisi awal">
+            ↺ Reset Data Demo
+          </button>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Konten dinamis dirender oleh JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= NATIVE DIALOG MODALS ================= -->
+  <dialog id="app-modal" class="modal" aria-labelledby="app-modal-title">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3 id="app-modal-title" class="modal__title">Judul Modal</h3>
+        <button type="button" id="app-modal-close" class="btn-icon" aria-label="Tutup modal">✕</button>
+      </div>
+      <div id="app-modal-body" class="modal__body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-modal" class="modal modal--sm" aria-labelledby="confirm-modal-title">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3 id="confirm-modal-title" class="modal__title">Konfirmasi Aksi</h3>
+        <button type="button" id="confirm-modal-close" class="btn-icon" aria-label="Tutup konfirmasi">✕</button>
+      </div>
+      <div id="confirm-modal-body" class="modal__body"></div>
+      <div class="modal__footer">
+        <button type="button" id="confirm-cancel-btn" class="btn btn--secondary">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn--danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= TOAST NOTIFICATIONS ================= -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ================= MODULAR SCRIPTS ================= -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/guru.js" defer></script>
+  <script src="js/walikelas.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
